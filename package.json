@@ -1,0 +1,23 @@
+{
+  "name": "battleship",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aesco1/battleship.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/aesco1/battleship/issues"
+  },
+  "homepage": "https://github.com/aesco1/battleship#readme",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
