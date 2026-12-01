@@ -26,3 +26,18 @@ test("shipped placed and stored", () => {
   expect(board.ships[0].coords[0]).toEqual({ x: 0, y: 0 });
   expect(board.ships[0].coords[2]).toEqual({ x: 2, y: 0 });
 });
+
+test("records a hit and increments the ship's hit count", () => {
+  const board = new Gameboard();
+  board.placeNewShip(3, 0, 0, true);
+  board.receiveAttack(1, 0);
+
+  expect(board.hits).toEqual([{ x: 1, y: 0 }]);
+  expect(board.ships[0].hitCount).toBe(1);
+});
+
+test("throws on a repeated attack", () => {
+  const board = new Gameboard();
+  board.receiveAttack(5, 5);
+  expect(() => board.receiveAttack(5, 5)).toThrow("already attacked");
+});

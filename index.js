@@ -1,6 +1,7 @@
 export class Ship {
-  constructor(length) {
+  constructor(length, coords = []) {
     this.length = length;
+    this.coords = coords;
     this.hitCount = 0;
     this.sunk = false;
   }
@@ -22,6 +23,8 @@ export class Gameboard {
   constructor() {
     this.BOARDSIZE = 10;
     this.ships = [];
+    this.misses = [];
+    this.hits = [];
   }
 
   isInbounds(x, y) {
@@ -43,6 +46,40 @@ export class Gameboard {
       });
     }
 
-    this.ships.push({ coords });
+    this.ships.push(new Ship(length, coords));
+  }
+
+  receiveAttack(x, y) {
+    if (!this.isInbounds(x, y)) {
+      throw new Error("invalid coordinate");
+    }
+
+    const alreadyShot = [...this.hits, ...this.misses].some(
+      (c) => c.x === x && c.y === y,
+    );
+
+    if (alreadyShot) {
+      throw new Error("already attacked");
+    }
+
+    const ship = this.findShipAt(x, y);
+    if (ship) {
+      ship.hit();
+      this.hits.push({ x, y });
+      if (this.allShipsSunk)
+    } else {
+      this.misses.push({ x, y });
+    }
+  }
+
+  findShipAt(x, y) {
+    return this.ships.find((ship) =>
+      ship.coords.some((c) => c.x === x && c.y === y),
+    );
+  }
+
+  //go through ships
+  allShipsSunk() {
+    return this.ships.every((ship) => ship);
   }
 }
