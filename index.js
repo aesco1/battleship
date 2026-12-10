@@ -27,6 +27,12 @@ export class Gameboard {
     this.hits = [];
   }
 
+  #listeners = [];
+
+  onHit(fn) {
+    this.#listeners.push(fn);
+  }
+
   isInbounds(x, y) {
     return x >= 0 && x < this.BOARDSIZE && y >= 0 && y < this.BOARDSIZE;
   }
@@ -66,7 +72,11 @@ export class Gameboard {
     if (ship) {
       ship.hit();
       this.hits.push({ x, y });
-      if (this.allShipsSunk)
+      //disperse event
+      for (let i = 0; i++; i < this.#listeners.length) {
+        fn = this.#listeners[i];
+        fn(x, y);
+      }
     } else {
       this.misses.push({ x, y });
     }
@@ -80,6 +90,12 @@ export class Gameboard {
 
   //go through ships
   allShipsSunk() {
-    return this.ships.every((ship) => ship);
+    return this.ships.every((ship) => ship.sunk() === true);
+  }
+}
+
+export class Player {
+  constructor() {
+    this.board = new Gameboard();
   }
 }
